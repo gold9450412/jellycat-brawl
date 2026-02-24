@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jellycat Brawl</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1 class="title-text">Jellycat Brawl</h1>
+            <button type="button" id="start-local-btn" class="primary-btn">Local Multiplayer</button>
+            <button type="button" id="start-online-btn" class="primary-btn pulse" style="margin-top: 20px;">Online
+                Multiplayer</button>
+        </div>
+
+        <!-- Online Lobby Screen -->
+        <div id="lobby-screen" class="screen hidden">
+            <h2 class="title-text">Online Lobby</h2>
+
+            <div class="lobby-panel">
+                <div class="lobby-host-section">
+                    <h3>Host a Game</h3>
+                    <p>Create a room and share the code with your friend.</p>
+                    <button type="button" id="host-btn" class="primary-btn">Create Room</button>
+                    <div id="room-code-display" class="hidden">
+                        <p>Your Room Code:</p>
+                        <h2 id="room-code-text">...</h2>
+                        <p>Waiting for player to join...</p>
+                    </div>
+                </div>
+
+                <div class="vs-text">OR</div>
+
+                <div class="lobby-join-section">
+                    <h3>Join a Game</h3>
+                    <p>Enter your friend's room code to join.</p>
+                    <input type="text" id="join-code-input" placeholder="Enter Room Code">
+                    <button type="button" id="join-btn" class="primary-btn">Join Room</button>
+                    <p id="join-status" class="hidden">Connecting...</p>
+                </div>
+            </div>
+
+            <button type="button" id="back-lobby-btn" class="secondary-btn" style="margin-top: 30px;">Back</button>
+        </div>
+
+        <!-- Character Select Screen -->
+        <div id="select-screen" class="screen hidden">
+            <h2 class="title-text">Select Your Controls</h2>
+            <div class="characters-board">
+                <div class="char-option" id="select-p1">
+                    <h3>Player 1</h3>
+                    <div id="p1-sprite" class="sprite-preview bunny-preview"></div>
+                    <div class="char-selector">
+                        <button type="button" class="char-btn p1-btn active" data-char="bunny">🐰 Bunny</button>
+                        <button type="button" class="char-btn p1-btn" data-char="dragon">🐲 Dragon</button>
+                        <button type="button" class="char-btn p1-btn" data-char="bear">🐻 Bear</button>
+                        <button type="button" class="char-btn p1-btn" data-char="frog">🐸 Frog</button>
+                    </div>
+                    <p>Move: Arrows | Attack: Enter</p>
+                </div>
+                <div class="vs-text">VS</div>
+                <div class="char-option" id="select-p2">
+                    <h3>Player 2</h3>
+                    <div id="p2-sprite" class="sprite-preview dragon-preview"></div>
+                    <div class="char-selector">
+                        <button type="button" class="char-btn p2-btn" data-char="bunny">🐰 Bunny</button>
+                        <button type="button" class="char-btn p2-btn active" data-char="dragon">🐲 Dragon</button>
+                        <button type="button" class="char-btn p2-btn" data-char="bear">🐻 Bear</button>
+                        <button type="button" class="char-btn p2-btn" data-char="frog">🐸 Frog</button>
+                    </div>
+                    <p>Move: W,A,S,D | Attack: Space</p>
+                </div>
+            </div>
+            <button type="button" id="fight-btn" class="primary-btn pulse">FIGHT!</button>
+        </div>
+
+        <!-- Battle Screen -->
+        <div id="battle-screen" class="screen hidden">
+            <!-- Background will be set via CSS -->
+            <div class="hud">
+                <div class="player-hud">
+                    <span class="player-name">Player 1</span>
+                    <div class="health-bar-container">
+                        <div id="health-1p" class="health-bar"></div>
+                    </div>
+                </div>
+
+                <div id="timer">60</div>
+
+                <div class="player-hud right">
+                    <span class="player-name">Player 2</span>
+                    <div class="health-bar-container">
+                        <div id="health-2p" class="health-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="arena">
+                <div id="player1" class="fighter bunny"></div>
+                <div id="player2" class="fighter dragon"></div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end-screen" class="screen hidden">
+            <h1 id="winner-text" class="title-text">Time's Up!</h1>
+            <button type="button" id="restart-btn" class="primary-btn">Play Again</button>
+        </div>
+    </div>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="script.js?v=36"></script>
+</body>
+
+</html>
