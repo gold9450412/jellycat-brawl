@@ -285,6 +285,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             } else if (data.type === "end_game") {
                 endGame(data.message);
+            } else if (data.type === "return_to_select") {
+                endScreen.classList.add("hidden");
+                selectScreen.classList.remove("hidden");
+                fightBtn.innerText = "READY!";
+                fightBtn.disabled = false;
             } else if (data.type === "input_sync") {
                 // Client sends their inputs to Host for processing
                 p2Keys = data.inputs;
@@ -400,8 +405,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     restartBtn.addEventListener("click", () => {
+        if (gameMode === "client") {
+            restartBtn.innerText = "WAITING FOR HOST...";
+            restartBtn.disabled = true;
+            return;
+        }
+
         endScreen.classList.add("hidden");
-        startScreen.classList.remove("hidden");
+        selectScreen.classList.remove("hidden");
+
+        if (gameMode === "host") {
+            fightBtn.innerText = "WAITING FOR P2...";
+            fightBtn.disabled = true;
+            if (conn && conn.open) {
+                sendData({ type: "return_to_select" });
+            }
+        } else {
+            // Local mode
+            fightBtn.innerText = "FIGHT!";
+            fightBtn.disabled = false;
+        }
     });
 
     function startBattle() {
@@ -482,6 +505,10 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             battleScreen.classList.add("hidden");
             endScreen.classList.remove("hidden");
+
+            // Reset restart button for the next game
+            restartBtn.innerText = "Restart Game";
+            restartBtn.disabled = false;
         }, 1500);
     }
 
